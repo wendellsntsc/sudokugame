@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sudoku Master - Jogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1b263b">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <h1>SUDOKU MASTER</h1>
+      <div class="controls">
+        <div class="timer">Tempo: <span id="time">00:00</span></div>
+        <div class="hints">Dicas: <span id="hintCount">3</span></div>
+        <button id="hintBtn" class="btn small hint-btn">Dica</button>
+        <button id="restartBtn" class="btn small">Reiniciar</button>
+        <button id="backBtn" class="btn small">Menu</button>
+      </div>
+    </header>
+
+    <div class="board" id="sudokuBoard"></div>
+
+    <div class="number-pad">
+      <div class="pad-title">Selecione um número:</div>
+      <div class="pad-buttons">
+        <button data-num="1">1</button>
+        <button data-num="2">2</button>
+        <button data-num="3">3</button>
+        <button data-num="4">4</button>
+        <button data-num="5">5</button>
+        <button data-num="6">6</button>
+        <button data-num="7">7</button>
+        <button data-num="8">8</button>
+        <button data-num="9">9</button>
+        <button data-num="0" class="erase">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela de Vitória -->
+  <div id="winModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>🎉 Parabéns!</h2>
+      <p>Você completou o Sudoku em <span id="finalTime"></span>!</p>
+      <button id="playAgainBtn" class="btn">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

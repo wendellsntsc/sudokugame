@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sudoku Master</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1b263b">
+</head>
+<body>
+  <div class="hero">
+    <div class="logo">
+      <span class="sudoku">SUDOKU</span>
+      <span class="master">MASTER</span>
+    </div>
+    <p class="tagline">Desafie sua mente com o clássico jogo de lógica.</p>
+
+    <!-- Recordes -->
+    <div class="stats" id="statsPanel">
+      <div class="stat-item"><strong>Fácil:</strong> <span id="bestEasy">—</span></div>
+      <div class="stat-item"><strong>Médio:</strong> <span id="bestMedium">—</span></div>
+      <div class="stat-item"><strong>Difícil:</strong> <span id="bestHard">—</span></div>
+    </div>
+
+    <div class="difficulty-buttons">
+      <button class="btn" data-difficulty="easy">Fácil</button>
+      <button class="btn" data-difficulty="medium">Médio</button>
+      <button class="btn" data-difficulty="hard">Difícil</button>
+    </div>
+
+    <div class="footer">
+      <p>© 2025 Sudoku Master • Um jogo de lógica e paciência</p>
+    </div>
+  </div>
+
+  <script>
+    // Carrega recordes ao iniciar
+    function loadStats() {
+      const best = JSON.parse(localStorage.getItem('sudokuBestTimes')) || {};
+      document.getElementById('bestEasy').textContent = best.easy ? formatTime(best.easy) : '—';
+      document.getElementById('bestMedium').textContent = best.medium ? formatTime(best.medium) : '—';
+      document.getElementById('bestHard').textContent = best.hard ? formatTime(best.hard) : '—';
+    }
+
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', loadStats);
+
+    document.querySelectorAll('.btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const difficulty = button.getAttribute('data-difficulty');
+        window.location.href = `game.html?difficulty=${difficulty}`;
+      });
+    });
+
+    // Registra PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
